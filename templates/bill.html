@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Bill</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            width: 50%;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+            text-align: left;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input, button {
+            padding: 10px;
+            width: 60%;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .bill-box {
+            padding: 15px;
+            border: 2px solid #000;
+            border-radius: 8px;
+            background: #f9f9f9;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .bill-box p {
+            font-size: 18px;
+            margin: 5px 0;
+        }
+        .error {
+            color: red;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .print-btn {
+            display: block;
+            background-color: #007bff;
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .print-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Generate Parking Bill</h2>
+    <form method="POST">
+        <input type="number" name="vehicle_id" placeholder="Enter Vehicle ID" required>
+        <button type="submit">Generate Bill</button>
+    </form>
+
+    {% if bill_data %}
+    <div class="container">
+        <h2>🧾 Parking Bill</h2>
+        <div class="bill-box">
+            <p><strong>🔹 ID:</strong> {{ bill_data.id }}</p>
+            <p><strong>🚗 Vehicle Number:</strong> {{ bill_data.plate_text }}</p>
+            <p><strong>🕒 Entry Time:</strong> {{ bill_data.entry_time }}</p>
+            <p><strong>🏁 Exit Time:</strong> {{ bill_data.exit_time }}</p>
+            <p><strong>⏳ Duration:</strong> {{ bill_data.duration }}</p>
+            <p><strong>💰 Charge:</strong> ₹{{ bill_data.charge }}</p>
+        </div>
+        <button class="print-btn" onclick="window.print()">🖨 Print Bill</button>
+    </div>
+    
+    {% elif bill_data is none and request.method == "POST" %}
+    <p class="error">⚠️ No record found for the entered Vehicle ID!</p>
+    {% endif %}
+
+</body>
+</html>
